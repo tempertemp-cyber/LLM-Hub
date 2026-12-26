@@ -21,6 +21,13 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
+      - name: Configure local.properties with DEBUG_PREMIUM
+        working-directory: android
+        run: |
+          echo "sdk.dir=${ANDROID_HOME:-/usr/local/lib/android/sdk}" > local.properties
+          echo "DEBUG_PREMIUM=true" >> local.properties
+          cat local.properties
+
       - name: Install NDK & accept licenses
         run: |
           yes | sdkmanager --licenses >/dev/null || true
